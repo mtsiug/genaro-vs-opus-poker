@@ -1,3 +1,16 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
+  <img src=".github/assets/hero-light.png" width="100%" alt="A 1.7B model on a Mac beat Claude Opus 5.5 at poker. Genaro Poker 1.7B, a fine-tuned Qwen3-1.7B running locally, won 8 hands of heads-up no-limit hold'em by 7.7 big blinds, at $0 and 0.3 s per decision against $0.008 and 4.1 s for Opus 5.5. Attempt 2 of 2: Opus won the first match by 87.9 big blinds. The picture: hand 5 on the turn.">
+</picture>
+
+<br>
+
+<p align="center">
+  <a href="#result"><img alt="result: Genaro +7.7 BB, attempt 2 of 2" src="https://img.shields.io/badge/result-Genaro%20%2B7.7%20BB%2C%20attempt%202%20of%202-506959?style=flat-square&labelColor=262323"></a>
+  <a href="#how-it-was-run"><img alt="Genaro Poker 1.7B: runs locally on a Mac" src="https://img.shields.io/badge/Genaro%201.7B-runs%20locally%20on%20a%20Mac-506959?style=flat-square&labelColor=262323"></a>
+  <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-506959?style=flat-square&labelColor=262323"></a>
+</p>
+
 # Genaro Poker 1.7B vs Claude Opus 5.5 — heads-up hold'em
 
 A 1.7B-parameter poker model running locally on a Mac played heads-up no-limit hold'em against Claude Opus 5.5.
