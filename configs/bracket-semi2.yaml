@@ -1,0 +1,31 @@
+# Mata-mata, semifinal 2: Sonnet 5.5 x Astra 6.2, 4 mãos duplicadas (8 mãos).
+name: bracket-semi2
+variant: nl
+deals: 4
+deal_seed: 90100
+budget_usd: 2.0
+match_concurrency: 1
+agents:
+- id: sonnet55
+  kind: anthropic
+  tier: frontier
+  model: claude-sonnet-5-5
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.2
+  concurrency: 6
+- id: astra62
+  kind: openai
+  tier: frontier
+  model: gpt-6.2-astra
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.7
+  concurrency: 6
+schedule:
+  mode: pairs
+  pairs:
+  - - sonnet55
+    - astra62

@@ -1,0 +1,13 @@
+{
+  "genaro": {"name": "Genaro Poker 1.7B", "params": "1.7B params", "base": "Fine-tuned Qwen3-1.7B", "local": "Runs locally on a Mac", "small": true, "brand": "qwen.ai", "short": "Genaro"},
+  "opus55": {"name": "Claude Opus 5.5", "params": "100B+ params (est.)", "brand": "anthropic.com", "short": "Opus 5.5"},
+  "sonnet55": {"name": "Claude Sonnet 5.5", "params": "100B+ params (est.)", "brand": "anthropic.com", "short": "Sonnet 5.5"},
+  "haiku55": {"name": "Claude Haiku 5.5", "params": "10B+ params (est.)", "brand": "anthropic.com", "short": "Haiku 5.5"},
+  "astra62": {"name": "GPT-6.2 Astra", "params": "100B+ params (est.)", "brand": "openai.com", "short": "GPT-6.2 Astra"},
+  "luna": {"name": "GPT-6 Luna", "params": "10B+ params (est.)", "brand": "openai.com", "short": "GPT-6 Luna"},
+  "equity_tag": {"name": "Equity bot", "params": "30-line script"},
+  "rock": {"name": "Rock bot", "params": "15-line script"},
+  "calling_station": {"name": "Calling-station bot", "params": "5-line script"},
+  "maniac": {"name": "Maniac bot", "params": "5-line script"},
+  "random": {"name": "Random bot", "params": "5-line script"}
+}

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker — Nest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -12 80 72'%3E%3Cpath fill='%23262323' d='M24,0 H72 V24 H48 V48 H0 V24 H24 Z'/%3E%3C/svg%3E">
+<script>if (new URLSearchParams(location.search).has("video")) document.documentElement.classList.add("video");</script>
+<style>
+__FONTS__
+
+/* ===== tokens: os do site (design/hero/benchmarks/bench.css), valor por valor ===== */
+:root{
+  color-scheme:light;
+  --bg:#f5f5f2;--raised:#fbfbf8;--tile:#f3f3f0;--ink:#262323;
+  --ink-rgb:38,35,35;
+  --muted:rgba(38,35,35,.7);--dim:rgba(38,35,35,.5);--faint:rgba(38,35,35,.34);
+  --line:rgba(38,35,35,.1);--line-control:rgba(32,32,32,.1);
+  --card:inset 0 2px 1px #fff,0 0 0 .931px rgba(0,0,0,.08),0 4px 8px rgba(0,0,0,.03),0 9px 8px rgba(0,0,0,.02);
+  --inset:inset 0 0 0 1px #fff,inset 1px 1px 4px #0000001f,inset -2px -2px 3px #ffffffb3;
+  --shadow-btn:0 2px 3px rgba(0,0,0,.06),inset 0 0 .357px 1.5px rgba(255,255,255,.35),inset 0 2px 0 #fff;
+  --green:#506959;--green-bg:#e5efe5;--led:#5d9f6c;
+  --btn:var(--bg);
+  --fill-g:linear-gradient(90deg,rgb(153,233,157),rgb(181,233,153));
+  --fill-g-sh:rgba(115,163,89,.7) 0 1px 1px,rgb(170,228,139) 0 0 0 1.3px,#fff 0 1px 0 inset;
+  --fill-n:#b3b0a7;--fill-n-sh:rgba(38,35,35,.16) 0 1px 1px;
+  /* a mesa: pedra fosca rebaixada dentro de uma borda de papel; as cartas são papel claro nos dois temas */
+  --felt:#ebeae4;--felt-line:rgba(38,35,35,.075);--slot:rgba(38,35,35,.035);
+  --cf:#fdfdfb;--c-ring:rgba(38,35,35,.15);--c-sh:0 1px 2px rgba(0,0,0,.07),0 3px 7px rgba(0,0,0,.05);
+  --s-k:#262323;--s-r:#a63a32;
+  --cb:#dcdad2;--cb-mark:rgba(38,35,35,.2);--cb-line:rgba(255,255,255,.55);
+  --side:#efeee8;
+  --logo-chip:#fff;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not(.video){
+    color-scheme:dark;
+    --bg:#161514;--raised:#1f1e1c;--tile:#242321;--ink:#f2f0ea;
+    --ink-rgb:242,240,234;
+    --muted:rgba(242,240,234,.72);--dim:rgba(242,240,234,.6);--faint:rgba(242,240,234,.52);
+    --line:rgba(242,240,234,.1);--line-control:rgba(255,255,255,.1);
+    --card:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.07),0 4px 8px rgba(0,0,0,.28),0 9px 8px rgba(0,0,0,.22);
+    --inset:inset 0 0 0 1px rgba(255,255,255,.03),inset 1px 1px 4px rgba(0,0,0,.55),inset -2px -2px 3px rgba(255,255,255,.03);
+    --shadow-btn:0 2px 3px rgba(0,0,0,.3),inset 0 0 .357px 1.5px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.07);
+    --green:#a6d3ad;--green-bg:#2b352c;
+    --btn:#252421;
+    --fill-g:linear-gradient(90deg,rgb(120,199,126),rgb(146,201,120));
+    --fill-g-sh:rgba(0,0,0,.45) 0 1px 1px,rgb(136,193,109) 0 0 0 1.3px,rgba(255,255,255,.38) 0 1px 0 inset;
+    --fill-n:#75726b;--fill-n-sh:rgba(0,0,0,.4) 0 1px 1px;
+    --felt:#1a1918;--felt-line:rgba(242,240,234,.06);--slot:rgba(242,240,234,.03);
+    --cf:#e9e7e0;--c-ring:rgba(0,0,0,.5);--c-sh:0 1px 2px rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.3);
+    --cb:#3a3834;--cb-mark:rgba(242,240,234,.16);--cb-line:rgba(255,255,255,.06);
+    --side:#2a2926;
+    --logo-chip:#2a2926;
+  }
+  :root:not([data-theme="light"]):not(.video) .lg i{background-image:var(--lg-d,var(--lg-l))}
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#161514;--raised:#1f1e1c;--tile:#242321;--ink:#f2f0ea;
+  --ink-rgb:242,240,234;
+  --muted:rgba(242,240,234,.72);--dim:rgba(242,240,234,.6);--faint:rgba(242,240,234,.52);
+  --line:rgba(242,240,234,.1);--line-control:rgba(255,255,255,.1);
+  --card:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.07),0 4px 8px rgba(0,0,0,.28),0 9px 8px rgba(0,0,0,.22);
+  --inset:inset 0 0 0 1px rgba(255,255,255,.03),inset 1px 1px 4px rgba(0,0,0,.55),inset -2px -2px 3px rgba(255,255,255,.03);
+  --shadow-btn:0 2px 3px rgba(0,0,0,.3),inset 0 0 .357px 1.5px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.07);
+  --green:#a6d3ad;--green-bg:#2b352c;
+  --btn:#252421;
+  --fill-g:linear-gradient(90deg,rgb(120,199,126),rgb(146,201,120));
+  --fill-g-sh:rgba(0,0,0,.45) 0 1px 1px,rgb(136,193,109) 0 0 0 1.3px,rgba(255,255,255,.38) 0 1px 0 inset;
+  --fill-n:#75726b;--fill-n-sh:rgba(0,0,0,.4) 0 1px 1px;
+  --felt:#1a1918;--felt-line:rgba(242,240,234,.06);--slot:rgba(242,240,234,.03);
+  --cf:#e9e7e0;--c-ring:rgba(0,0,0,.5);--c-sh:0 1px 2px rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.3);
+  --cb:#3a3834;--cb-mark:rgba(242,240,234,.16);--cb-line:rgba(255,255,255,.06);
+  --side:#2a2926;
+  --logo-chip:#2a2926;
+}
+:root[data-theme="dark"] .lg i{background-image:var(--lg-d,var(--lg-l))}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Geist,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,p{margin:0}
+u{text-decoration:none}
+button{cursor:pointer;color:inherit;font:inherit;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sw{flex:none;display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--fill-n);box-shadow:var(--fill-n-sh)}
+.sw.m{background:var(--fill-g);box-shadow:var(--fill-g-sh)}
+.kicker,.k{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:10px;line-height:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+
+/* ===== o chip de marca do site (bench.css, "the brand logos: one chip size for every brand"): símbolo oficial
+   sobre o chip (branco no claro, escuro no escuro), arquivo escuro no tema claro e claro no escuro; --z amplia
+   a marca que já vem com margem. Sem arquivo, a inicial (.mg) ===== */
+__LOGOS__
+.lg{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;
+  background:var(--logo-chip);box-shadow:0 0 0 1px rgba(var(--ink-rgb),.1);overflow:hidden;vertical-align:-4px}
+.lg i{position:absolute;inset:3px;background:var(--lg-l) center/contain no-repeat;transform:scale(var(--z,1))}
+.lg .mg{font-size:11px;font-weight:600;line-height:1;color:var(--dim);letter-spacing:0}
+.lg.lg-32{width:32px;height:32px;border-radius:9px}
+.lg.lg-32 .mg{font-size:14px}
+.lg.lg-32 i{inset:4px}
+.lg.av{width:38px;height:38px;border-radius:10px;transition:box-shadow .2s ease}
+.lg.av i{inset:7px}
+.lg.av .mg{font-size:15px}
+
+/* ===== uma tela: a marca em cima, a mesa no meio, do tamanho que a altura deixar ===== */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:22px;letter-spacing:-1px;font-weight:500;color:var(--ink)}
+.brand svg{width:25px;height:17px;fill:currentColor}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--r);color:var(--muted)}
+.theme:hover{color:var(--ink);background:rgba(var(--ink-rgb),.05)}
+.theme svg{width:16px;height:16px}
+.stage{--bw:min(100%,640px,max(320px,calc((100svh - 290px) / .96)));width:var(--bw);margin:0 auto;padding:14px 0 28px;
+  container:stage / inline-size}
+@media (max-width:640px){.stage{--bw:calc(100% - 32px)}}
+
+/* ===== os dois modelos: a barra do replay de xadrez, com o custo e a latência da chamada ===== */
+.pbar{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 2px}
+.pbar.turn .lg.av{box-shadow:0 0 0 1px rgba(var(--ink-rgb),.1),0 0 0 2px var(--bg),0 0 0 3.5px rgba(var(--ink-rgb),.55)}
+.pbar .who{flex:1 1 0;min-width:0}
+.pbar .nm{display:flex;align-items:center;gap:7px;font-weight:500;font-size:15.5px;letter-spacing:-.015em;white-space:nowrap;min-width:0}
+.pbar .nt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+.pbar .sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:4px;font-size:12px;color:var(--muted)}
+.pbar .prm{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:11.5px;letter-spacing:0}
+.pbar .sub > span{white-space:nowrap}
+.pbar .sub > span + span::before{content:"·";margin-right:6px;color:var(--faint)}
+.pbar .loc{color:var(--dim)}
+/* numa linha só: sem quebra (quebrada, o "·" abria a segunda linha); se faltar espaço, o fim vira reticências */
+.pbar .sub{flex-wrap:nowrap;min-width:0;overflow:hidden}
+.pbar .sub > span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.video .pbar .sub{font-size:11.5px;gap:5px}
+.nums{flex:none;display:grid;grid-template-columns:auto auto;gap:0 14px;text-align:right}
+.num .k{display:block;font-size:9.5px;line-height:13px;letter-spacing:.08em}
+.num b{display:inline-block;margin:2px -2px 0 0;padding:0 2px;border-radius:4px;font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:17px;line-height:1.2;
+  font-variant-numeric:tabular-nums;color:var(--muted);transition:color .2s ease}
+.pbar.now .num b{color:var(--ink)}
+.pbar.now .num b.flash{animation:flash .9s ease}
+@keyframes flash{0%{background:rgba(var(--ink-rgb),.12)}100%{background:transparent}}
+
+/* ===== a mesa: borda de papel (cartão elevado) e o feltro de pedra rebaixado, em pista oval ===== */
+.tbl{container-type:inline-size;position:relative;width:100%;user-select:none;-webkit-user-select:none}
+.rail{--cw:clamp(34px,12cqw,76px);--ch:calc(var(--cw) * 1.4);--pad:1.6cqw;
+  position:relative;padding:var(--pad);border-radius:25cqw / 23cqw;background:var(--raised);box-shadow:var(--card)}
+.felt{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.8cqw;padding:5.2cqw 3cqw;
+  border-radius:calc(25cqw - var(--pad)) / calc(23cqw - var(--pad));background:var(--felt);box-shadow:var(--inset)}
+/* a linha das apostas, como nas mesas de verdade */
+
+
+/* cada cadeira: placa (pilha e placar) | as duas cartas | o rótulo da ação */
+.seat{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:3cqw;width:100%;height:var(--ch)}
+.eqv{justify-self:end;display:flex;flex-direction:column;gap:clamp(3px,1.1cqw,7px);text-align:right;min-width:0}
+.eqv .k{display:block;font-size:clamp(8px,1.85cqw,10px);line-height:1.3}
+.eqv b{display:block;font:500 clamp(12px,3.1cqw,17px)/1.15 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.bet b u,.pot b u,.pill b u{margin-left:.28em;font-size:.78em;color:var(--dim)}
+.hole{display:flex;gap:1cqw}
+.pbox{justify-self:start;min-width:0;max-width:100%}
+
+/* o rótulo da ação: verde quando quem agiu é o modelo pequeno, neutro para o grande */
+.pill{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;min-height:clamp(22px,5.4cqw,30px);max-width:100%;padding:3px clamp(7px,2cqw,11px);
+  border-radius:clamp(7px,1.8cqw,10px);background:var(--raised);box-shadow:var(--card);color:var(--ink);
+  font:500 clamp(10.5px,2.55cqw,13.5px)/1.2 Geist,Arial,sans-serif;letter-spacing:-.005em}
+.pill .pt{white-space:nowrap}
+.pill b{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill .pd{font-size:.84em;font-weight:400;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.g{background:var(--green-bg);color:var(--green);box-shadow:inset 0 0 0 1px rgba(80,105,89,.16)}
+.pill.g .pd,.pill.g b u{color:var(--green);opacity:.75}
+.pill.x,.pill.w{background:var(--ink);color:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pill.x .pd,.pill.w .pd,.pill.x b u,.pill.w b u{color:var(--bg);opacity:.7}
+.pill.x.g,.pill.w.g{background:var(--fill-g);color:#262323;box-shadow:var(--fill-g-sh)}
+.pill.x.g .pd,.pill.w.g .pd,.pill.x.g b u,.pill.w.g b u{color:#262323;opacity:.62}
+.pill.f{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+.pill.l{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+
+/* as fichas apostadas na frente de cada um */
+.bet{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;width:100%;height:clamp(24px,7cqw,40px)}
+.bin{display:inline-flex;align-items:flex-end;gap:clamp(5px,1.4cqw,8px)}
+.bin b{font:500 clamp(11.5px,2.85cqw,15px)/1 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;padding-bottom:1px}
+.bin .wl{font-family:Geist,Arial,sans-serif;font-weight:500;margin-right:.35em;color:var(--muted)}
+.ghost{position:absolute;left:50%;top:50%;translate:-50% -50%;opacity:0;pointer-events:none}
+.chips{--cp:clamp(11px,3.1cqw,17px);position:relative;flex:none;display:inline-block;width:var(--cp);height:calc(var(--cp) * (1 + (var(--n) - 1) * .24))}
+.chips i{position:absolute;left:0;bottom:calc(var(--k) * var(--cp) * .24);width:var(--cp);height:var(--cp);border-radius:50%;
+  background:var(--fill-n);box-shadow:var(--fill-n-sh),0 0 0 .5px rgba(var(--ink-rgb),.12)}
+.chips i::after{content:"";position:absolute;inset:14%;border-radius:50%;border:max(1.2px,.11em) dashed rgba(255,255,255,.78)}
+.chips.g i{background:var(--fill-g);box-shadow:var(--fill-g-sh)}
+.dbtn{position:absolute;top:50%;left:calc(50% - var(--cw) * 1.8);translate:-50% -50%;display:grid;place-items:center;
+  width:clamp(17px,4.6cqw,25px);height:clamp(17px,4.6cqw,25px);border-radius:50%;background:var(--raised);box-shadow:var(--card);
+  font:600 clamp(8.5px,2.1cqw,11.5px)/1 'Geist Mono',ui-monospace,monospace;color:var(--ink)}
+
+/* o centro: a mão, o pote e o board */
+.mid{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.3cqw}
+.hc{font-size:clamp(8.5px,1.9cqw,10px);line-height:1.3}
+.hc{color:var(--faint)}
+.pot{display:flex;align-items:flex-end;justify-content:center;gap:clamp(5px,1.4cqw,8px);height:clamp(20px,5.4cqw,30px)}
+.pot .k{font-size:clamp(8.5px,1.9cqw,10px);line-height:1;padding-bottom:3px}
+.pot b{font:500 clamp(13px,3.3cqw,18px)/1 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.board{display:flex;gap:1.2cqw}
+.slot{position:relative;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw) * .12);background:var(--slot)}
+
+/* ===== as cartas: papel claro, aro fino, índice grande em Geist, naipe desenhado (sem arte de terceiros) ===== */
+.cd{position:relative;width:var(--cw);height:var(--ch);perspective:calc(var(--cw) * 8)}
+.slot .cd{position:absolute;inset:0}
+.cd .lift,.cd .in{position:absolute;inset:0}
+.cd .in{transform-style:preserve-3d}
+.fr,.bk{position:absolute;inset:0;border-radius:calc(var(--cw) * .12);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.fr{background:var(--cf);box-shadow:0 0 0 1px var(--c-ring),var(--c-sh);color:var(--s-k)}
+.fr.rd{color:var(--s-r)}
+.fr .rk{position:absolute;left:9%;top:4%;font:500 calc(var(--cw) * .43)/1 Geist,Arial,sans-serif;letter-spacing:-.055em}
+.fr .s1{position:absolute;left:9%;top:39%;width:25%;height:auto;fill:currentColor}
+.fr .s2{position:absolute;right:7%;bottom:6%;width:50%;height:auto;fill:currentColor}
+.bk{transform:rotateY(180deg);background:var(--cb);box-shadow:0 0 0 1px var(--c-ring),var(--c-sh)}
+.bk::before{content:"";position:absolute;inset:7%;border-radius:calc(var(--cw) * .07);box-shadow:inset 0 0 0 1px var(--cb-line)}
+.bk svg{position:absolute;left:50%;top:50%;width:44%;translate:-50% -50%;fill:var(--cb-mark)}
+.cd.fold{opacity:.3}
+.cd.dim{opacity:.38}
+.cd.best .lift{transform:translateY(-7%)}
+.cd.best .fr{box-shadow:0 0 0 1px var(--c-ring),0 0 0 2px var(--hl,rgba(var(--ink-rgb),.62)),var(--c-sh)}
+.tbl.gw{--hl:var(--led)}
+
+/* ===== o quadro do mata-mata: entre um confronto e outro, e o campeão no fim ===== */
+.view{position:relative}
+.view.on-bkt > :not(.bkt){visibility:hidden}
+.bkt{--g:14px;position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;background:var(--bg);padding:6px 2px}
+.bkt[hidden]{display:none}
+.bk-head{text-align:center;margin-bottom:26px}
+.bk-head .kicker{display:block}
+.bk-head h2{margin:8px 0 0;font:450 30px/1.1 Geist,Arial,sans-serif;letter-spacing:-.03em}
+.bk-head p{margin:9px auto 0;max-width:360px;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.bk-semis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g)}
+/* as linhas do quadro: do meio de cada semifinal até a final, e da final ao campeão */
+.bk-u{height:15px;margin:0 calc(25% - var(--g) / 4);border:1px solid rgba(var(--ink-rgb),.2);border-top:0;border-radius:0 0 7px 7px}
+.bk-stem{width:1px;height:15px;margin:0 auto;background:rgba(var(--ink-rgb),.2)}
+.bk-stem.l{height:26px}
+.bk-mid{width:min(100%,280px);margin:0 auto}
+.mcard{border-radius:12px;background:var(--raised);box-shadow:var(--card);padding:9px 12px 6px}
+.mcard.now{box-shadow:var(--card),0 0 0 2px var(--bg),0 0 0 3.5px rgba(var(--ink-rgb),.55)}
+.mcard.later{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.mcard .mh{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.mrow{display:flex;align-items:center;gap:8px;min-height:29px;font-size:14px;font-weight:500;letter-spacing:-.01em}
+.mrow + .mrow{border-top:1px solid var(--line)}
+.mrow .nm{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow b{flex:none;font:500 13.5px/1 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mrow.lose{color:var(--dim)}
+.mrow.lose .sw{opacity:.45}
+.mrow.tbd{color:var(--faint);font-weight:400}
+.champ{text-align:center;padding:14px 14px 13px}
+.champ .cn{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:5px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.champ .note{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:11px;line-height:1.35;color:var(--faint);text-wrap:balance}
+.champ .cs{margin-top:4px;font-size:12px;color:var(--dim)}
+.champ .cs .prm{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:11.5px}
+.champ.now.g{box-shadow:var(--card),0 0 0 2px var(--bg),0 0 0 3.5px var(--led)}
+.champ.tbd .cn{color:var(--faint);font-weight:400;font-size:15px}
+@media (max-width:520px){
+  .bk-head h2{font-size:25px}
+  .bkt{--g:10px}
+  .mcard{padding:8px 9px 5px}
+  .mrow{gap:6px;font-size:12.5px}
+  .mrow b{font-size:12px}
+}
+
+/* ===== o 1v1: cartão de abertura e cartão do vencedor ===== */
+.duel{width:min(100%,390px);margin:0 auto}
+.vs{padding:4px 16px}
+.vs .pr{display:flex;align-items:center;gap:12px;padding:13px 0}
+.vs .pr + .pr{border-top:1px solid var(--line)}
+.vs .pn{font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.vs .ps{margin-top:3px;font-size:12px;color:var(--dim)}
+.vs .ps .prm{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:11.5px}
+.vs .vsx{position:relative;height:0;border-top:1px solid var(--line);text-align:center}
+.vs .vsx span{position:relative;top:-8px;padding:0 10px;background:var(--raised);font:500 10px/16px 'Geist Mono',ui-monospace,monospace;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.win{text-align:center;padding:16px 18px 14px}
+.win .cn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:7px;font-size:21px;font-weight:500;letter-spacing:-.02em}
+.win .cs{margin-top:4px;font-size:12px;color:var(--dim)}
+.win .sc{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.win .sc b{display:block;font:500 34px/1 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.07em}
+.win .sc b u{margin-left:.3em;font-size:.45em;letter-spacing:.02em;color:var(--dim)}
+.win .sc .op{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+.win .sc .op b{display:inline;font-size:12.5px;letter-spacing:0;color:var(--dim)}
+.win .note{margin-top:13px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;line-height:1.4;color:var(--faint);text-wrap:balance}
+.win.g{box-shadow:var(--card),0 0 0 2px var(--bg),0 0 0 3.5px var(--led)}
+.win.n{box-shadow:var(--card),0 0 0 2px var(--bg),0 0 0 3.5px rgba(var(--ink-rgb),.55)}
+
+/* ===== play ===== */
+.controls{display:flex;gap:6px;align-items:center;margin-top:6px}
+.ctl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:var(--r);
+  background:var(--btn);border:1px solid var(--line-control);box-shadow:var(--shadow-btn);color:var(--ink);transition:background-color .15s ease}
+.ctl:hover{background:var(--raised)}
+.ctl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ctl.play{width:auto;gap:7px;padding:0 14px 0 11px;font-size:14px;font-weight:500;background:var(--fill-g);box-shadow:var(--fill-g-sh);border-color:transparent;color:#262323}
+.ctl.play:hover{filter:brightness(1.03)}
+.ctl.play svg{fill:currentColor;stroke:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 0;width:0;min-width:0;height:34px;margin:0 6px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--tile);box-shadow:var(--inset)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--tile);box-shadow:var(--inset)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:var(--raised);
+  border:1px solid var(--line-control);box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 1px 0 #fff}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--raised);border:1px solid var(--line-control);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.stepno{flex:none;min-width:66px;font:500 12px/1 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+
+@media (max-width:520px){
+  .pbar{flex-wrap:wrap;row-gap:8px}
+  .nums{flex-basis:100%;justify-content:start;text-align:left;padding-left:50px}
+  .controls{gap:4px}
+  .ctl{width:32px;height:32px}
+  .ctl.play{padding:0 10px}
+  .ctl.play .lbl{display:none}
+  input[type=range]{margin:0 2px}
+  .stepno{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){html:not(.video) *{animation:none!important;transition:none!important}}
+
+/* ===== modo de vídeo (?video): só a mesa e os dois modelos, centrados; video.py grava em 540×675 a 2× ===== */
+html.video .top,html.video .controls{display:none}
+html.video body{display:flex;align-items:center;justify-content:center}
+html.video .stage{--bw:500px;padding:0}
+html.video .pbar.now .num b.flash{animation-duration:.4s}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- naipes desenhados aqui mesmo -->
+  <symbol id="su-s" viewBox="0 0 24 24"><path d="M12 2.2C9.6 5.6 3.2 9.5 3.2 14.1c0 2.7 2 4.6 4.5 4.6 1.6 0 3-.8 3.7-2-.2 2-1 3.6-2.6 4.9h6.4c-1.6-1.3-2.4-2.9-2.6-4.9.7 1.2 2.1 2 3.7 2 2.5 0 4.5-1.9 4.5-4.6C20.8 9.5 14.4 5.6 12 2.2z"/></symbol>
+  <symbol id="su-h" viewBox="0 0 24 24"><path d="M12 21.2C9.4 18.8 2.8 14 2.8 8.8 2.8 5.9 5 3.7 7.7 3.7c1.9 0 3.5 1.1 4.3 2.7.8-1.6 2.4-2.7 4.3-2.7 2.7 0 4.9 2.2 4.9 5.1 0 5.2-6.6 10-9.2 12.4z"/></symbol>
+  <symbol id="su-d" viewBox="0 0 24 24"><path d="M12 1.8c2.3 3.7 4.9 7 8.3 10.2-3.4 3.2-6 6.5-8.3 10.2-2.3-3.7-4.9-7-8.3-10.2C7.1 8.8 9.7 5.5 12 1.8z"/></symbol>
+  <symbol id="su-c" viewBox="0 0 24 24"><circle cx="12" cy="7.1" r="4.4"/><circle cx="7" cy="13.6" r="4.4"/><circle cx="17" cy="13.6" r="4.4"/><circle cx="12" cy="12" r="2.6"/><path d="M11 12.5h2c0 3.8.9 6.5 2.8 8.7H8.2c1.9-2.2 2.8-4.9 2.8-8.7z"/></symbol>
+</svg>
+
+<header class="top">
+  <span class="brand" aria-label="Nest"><svg viewBox="0 0 72 48" aria-hidden="true"><path d="M24,0 H72 V24 H48 V48 H0 V24 H24 Z"/></svg>Nest</span>
+  <button class="theme" id="theme" title="Light or dark" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main class="stage">
+  <div class="view">
+  <div class="pbar" id="pb0"></div>
+  <div class="tbl" id="tbl" role="img" aria-label="Table">
+    <div class="rail"><div class="felt">
+      <div class="seat" id="seat0"></div>
+      <div class="bet" id="bet0"></div>
+      <div class="mid">
+        <div class="hc kicker" id="hc"></div>
+        <div class="pot" id="pot"></div>
+        <div class="board" id="board"></div>
+      </div>
+      <div class="bet" id="bet1"></div>
+      <div class="seat" id="seat1"></div>
+    </div></div>
+  </div>
+  <div class="pbar" id="pb1"></div>
+  <div class="bkt" id="bkt" hidden></div>
+  </div>
+  <div class="controls">
+    <button class="ctl play" id="play" title="Play (space)" aria-label="Play"></button>
+    <button class="ctl" id="prev" title="Back (←)" aria-label="Back one step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="ctl" id="next" title="Forward (→)" aria-label="Forward one step"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="ctl" id="nexth" title="Next hand (↓)" aria-label="Next hand"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M17 6v12"/></svg></button>
+    <input type="range" id="slider" min="0" value="0" aria-label="Step">
+    <span class="stepno" id="stepno"></span>
+  </div>
+</main>
+
+<script>
+const D = __DATA__;
+const H = D.hands, S = D.steps, BB = D.bb, MS = D.matches;
+const VIDEO = document.documentElement.classList.contains("video");
+const SPD = +(new URLSearchParams(location.search).get("speed") || 1);  // o vídeo acelera as animações
+let PL = MS[0].pl;
+const MARK = "M24,0 H72 V24 H48 V48 H0 V24 H24 Z";
+const EASE = "cubic-bezier(.22,1,.36,1)";
+
+let cur = 0, timer = null;
+const $ = id => document.getElementById(id);
+const nf = (x, d = 1) => x == null ? "—" : Number(x).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const usd = (x, d = 4) => "$" + nf(x || 0, d);
+const bbv = c => (Math.round(c / BB * 100) / 100).toLocaleString("en-US", {maximumFractionDigits: 2});
+const amt = c => `${bbv(c)}<u>BB</u>`;
+
+document.title = D.bracket ? "Knockout — Nest" : `${PL[1].name} vs ${PL[0].name} — Nest`;
+
+/* tema: segue o sistema; o botão fixa claro ou escuro nesta aba. O vídeo é sempre claro */
+(function(){
+  if (VIDEO) return;
+  let t = null; try { t = sessionStorage.getItem("theme"); } catch (e) {}
+  if (t) document.documentElement.dataset.theme = t;
+  $("theme").onclick = () => {
+    const d = document.documentElement.dataset.theme;
+    const dark = d ? d === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "light" : "dark";
+    try { sessionStorage.setItem("theme", document.documentElement.dataset.theme); } catch (e) {}
+  };
+})();
+
+/* ===== peças ===== */
+function card(c, id, cls){
+  const r = c[0] === "T" ? "10" : c[0], s = c[1];
+  return `<div class="cd${cls ? " " + cls : ""}" data-id="${id}"><div class="lift"><div class="in">`
+    + `<div class="fr${s === "h" || s === "d" ? " rd" : ""}"><span class="rk">${r}</span>`
+    + `<svg class="s1" viewBox="0 0 24 24"><use href="#su-${s}"/></svg><svg class="s2" viewBox="0 0 24 24"><use href="#su-${s}"/></svg></div>`
+    + `<div class="bk"><svg viewBox="0 0 72 48"><path d="${MARK}"/></svg></div></div></div></div>`;
+}
+function chips(c, g){
+  const n = c <= BB ? 1 : c <= 4 * BB ? 2 : c <= 20 * BB ? 3 : 4;
+  let h = ""; for (let k = 0; k < n; k++) h += `<i style="--k:${k}"></i>`;
+  return `<span class="chips${g ? " g" : ""}" style="--n:${n}">${h}</span>`;
+}
+function pill(pos, p){
+  if (!p) return "";
+  const a = p.a ? ` <b>${p.a.replace(" BB", "<u>BB</u>")}</b>` : "";
+  return `<span class="pill ${p.c || ""}${PL[pos].small ? " g" : ""}"><span class="pt">${p.t}${a}</span>${p.d ? `<span class="pd">${p.d}</span>` : ""}</span>`;
+}
+
+/* a última chamada de cada um até o passo mostrado (vale entre mãos, como no xadrez) */
+function lastCall(pos){
+  for (let i = cur; i >= 0 && S[i].k !== "bkt"; i--) if (S[i].cl[pos]) return S[i].cl[pos];
+  return null;
+}
+/* quem age a seguir nesta mão */
+function nextActor(){
+  const s = S[cur];
+  for (let i = cur + 1; i < S.length && S[i].h === s.h; i++) if (S[i].k === "act") return S[i].now;
+  return null;
+}
+
+/* o logo da empresa (chip do site); sem marca, a inicial */
+function logo(p, cls = ""){
+  const c = cls ? " " + cls : "";
+  if (p.brand) return `<span class="lg${c} b-${p.brand.replace(/\./g, "-")}" role="img" aria-label="${p.brand}"><i></i></span>`;
+  return `<span class="lg${c}" aria-hidden="true"><span class="mg">${(p.name || "?")[0]}</span></span>`;
+}
+
+function pbar(pos){
+  const s = S[cur], p = PL[pos], h = H[s.h], c = lastCall(pos);
+  const now = s.k === "act" && s.now === pos, turn = nextActor() === pos;
+  const sub = (p.params && !p.base ? `<span class="prm">${p.params}</span>` : "")
+    + (p.base ? `<span class="base">${p.base}</span>` : "") + (p.local ? `<span class="loc">${p.local}</span>` : "");
+  const cost = p.small || p.bot ? "$0" : c && c.c != null ? usd(c.c) : "—";
+  const lat = c && c.l != null ? `${nf(c.l, p.small ? 2 : 1)} s` : "—";
+  const el = $("pb" + pos);
+  el.className = "pbar" + (turn ? " turn" : "") + (now ? " now" : "");
+  el.innerHTML = `${logo(p, "av")}
+    <div class="who"><div class="nm"><span class="nt">${p.name}</span></div><div class="sub">${sub}</div></div>
+    <div class="nums">
+      <div class="num"><span class="k">cost / call</span><b class="${now ? "flash" : ""}">${cost}</b></div>
+      <div class="num"><span class="k">latency / call</span><b class="${now ? "flash" : ""}">${lat}</b></div>
+    </div>`;
+}
+
+function cardCls(id, s){
+  const w = s.win;
+  if (w && w.best.length) return w.best.includes(id) ? "best" : "dim";
+  return "";
+}
+
+function render(animate){
+  const s = S[cur], h = H[s.h], prev = cur > 0 ? S[cur - 1] : null;
+  $("slider").max = S.length - 1; $("slider").value = cur;
+  $("stepno").textContent = `${cur + 1} / ${S.length}`;
+  if (s.k === "bkt") return D.duel ? duel(s.b, animate) : bracket(s.b, animate);
+  $("bkt").hidden = true; $("bkt").parentNode.classList.remove("on-bkt");
+  const M = MS[h.m];
+  PL = M.pl;
+  const tbl = $("tbl");
+  tbl.classList.toggle("gw", !!(s.win && s.win.pos >= 0 && PL[s.win.pos].small));
+  for (const pos of [0, 1]){
+    const fd = s.fd[pos];
+    const cards = h.holes[pos].map((c, j) => card(c, `p${pos}${j}`, fd ? "fold" : cardCls(`p${pos}${j}`, s))).join("");
+    const eq = s.eq ? s.eq[pos] : null;
+    // só o rótulo do lance atual (e, no showdown, o nome das mãos)
+    const p = s.pl[pos];
+    const show = (s.k === "act" && s.now === pos) || (s.k === "award" && p && (p.c === "w" || p.c === "l"));
+    $("seat" + pos).innerHTML = `<div class="eqv">${eq != null ? `<span class="k">equity</span><b>${eq}%</b>` : ""}</div>`
+      + `<div class="hole">${cards}</div><div class="pbox">${show ? pill(pos, p) : ""}</div>`;
+    let bet = "";
+    if (s.bt[pos] > 0) bet = `<span class="bin">${chips(s.bt[pos], PL[pos].small)}<b>${amt(s.bt[pos])}</b></span>`;
+    if (s.win && (s.win.pos === pos || s.win.pos === -1)){
+      const a = s.win.pos === -1 ? s.win.amt / 2 : s.win.amt;
+      bet = `<span class="bin won">${chips(a, false)}<b><span class="wl">${s.win.pos === -1 ? "Split" : "Wins"}</span>${amt(a)}</b></span>`;
+    }
+    if (h.sb === pos) bet += `<span class="dbtn" title="Dealer button">D</span>`;
+    $("bet" + pos).innerHTML = bet;
+  }
+  // uma linha só: a mão e quem lidera o confronto
+  const lead = s.sc[0] > s.sc[1] ? 0 : 1, gap = Math.round(Math.abs(s.sc[0] - s.sc[1]) / 2 / BB * 10) / 10;
+  const who = gap >= .1 ? `${PL[lead].short || PL[lead].name} +${nf(gap, 1)} BB` : "even";
+  $("hc").textContent = `${M.label ? M.label + " · " : ""}Hand ${h.n} of ${M.total} · ${who}`;
+  const total = s.pot + s.bt[0] + s.bt[1];
+  $("pot").innerHTML = s.k === "award" ? "" :
+    `<span class="k">pot</span><b>${amt(total)}</b>`;
+  let b = "";
+  for (let k = 0; k < 5; k++) b += `<div class="slot">${k < s.nb ? card(h.board[k], "b" + k, cardCls("b" + k, s)) : ""}</div>`;
+  $("board").innerHTML = b;
+  tbl.setAttribute("aria-label", `Hand ${h.n}: ${s.nb ? "board " + h.board.slice(0, s.nb).join(" ") : "preflop"}, pot ${bbv(total)} BB`);
+  pbar(0); pbar(1);
+  if (animate) effects(s, prev, h);
+}
+
+/* ===== o quadro do mata-mata: stage 0..2 = o confronto que vai começar, 3 = o campeão ===== */
+function bracket(stage, animate){
+  const el = $("bkt"), P = D.bracket.players;
+  const fmt = v => { const x = Math.round(v / BB * 10) / 10; return (x > 0 ? "+" : x < 0 ? "−" : "") + nf(Math.abs(x), 1); };
+  const row = (id, m, done) => {
+    if (!id) return `<div class="mrow tbd"><span class="nm">${m}</span></div>`;
+    const p = P[id], lose = done && MS[m].winner !== id;
+    return `<div class="mrow${lose ? " lose" : ""}">${logo(p)}<span class="nm">${p.name}</span>${done ? `<b>${fmt(MS[m].score[id])}</b>` : ""}</div>`;
+  };
+  const mcard = (m, ids, wait) => {
+    const done = m < MS.length && m < stage, now = m === stage;
+    const st = now ? "now" : done ? "BB" : "";
+    const rows = ids.map((id, k) => row(id, id ? m : wait[k], done)).join("");
+    return `<div class="mcard${now ? " now" : done ? "" : " later"}"><div class="mh"><span class="kicker">${["Semifinal 1", "Semifinal 2", "Final"][m]}</span><span class="kicker">${st}</span></div>${rows}</div>`;
+  };
+  const sf = [0, 1].map(m => MS[m] ? MS[m].ids : [null, null]);
+  const win = m => MS[m] && m < stage ? MS[m].winner : null;
+  // na final, cada finalista do lado da semifinal de onde veio
+  let fin = [win(0), win(1)];
+  if (stage >= 2 && MS[2]){ const f = MS[2].ids.slice(); if (f[1] === win(0)) f.reverse(); fin = f; }
+  const champ = stage >= 3 && MS[2] ? MS[2].winner : null;
+  const heads = ["Semifinal 1", "Semifinal 2", "Final", "Champion"];
+  let title = heads[stage];
+  if (stage === 2 && !MS[2]) title = "Final, up next";
+  const cp = champ ? P[champ] : null;
+  const champHTML = cp
+    ? `<div class="mcard champ now${cp.small ? " g" : ""}"><span class="kicker">Champion</span><div class="cn">${logo(cp, "lg-32")}${cp.name}</div>`
+      + `<div class="cs">${[cp.base ? cp.base : `<span class="prm">${cp.params}</span>`, cp.local].filter(Boolean).join(" · ")}</div>`
+      + (D.bracket.note ? `<div class="note">${esc(D.bracket.note)}</div>` : "") + `</div>`
+    : `<div class="mcard champ later tbd"><span class="kicker">Champion</span><div class="cn">—</div></div>`;
+  el.innerHTML = `<div class="bk-head"><span class="kicker">Knockout · heads-up no-limit hold’em</span><h2>${title}</h2>
+      <p>8 hands per match, 4 duplicate deals. Score in big blinds, all&#8209;ins counted at equity.</p></div>
+    <div class="bk-semis">${mcard(0, sf[0], [])}${mcard(1, sf[1], [])}</div>
+    <div class="bk-u"></div><div class="bk-stem"></div>
+    <div class="bk-mid">${mcard(2, fin, ["Winner of semifinal 1", "Winner of semifinal 2"])}</div>
+    <div class="bk-stem l"></div>
+    <div class="bk-mid">${champHTML}</div>`;
+  el.hidden = false;
+  el.parentNode.classList.add("on-bkt");
+  pbarsIdle();
+  if (animate){
+    anim(el, [{opacity: 0}, {opacity: 1}], {duration: 380, easing: "ease"});
+    const now = el.querySelector(".mcard.now");
+    if (now) anim(now, [{opacity: 0, transform: "translateY(6px) scale(.98)"}, {opacity: 1, transform: "none"}], {duration: 520, delay: 260});
+  }
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]); }
+/* o 1v1: "intro" (os dois jogadores) e "end" (o vencedor, o placar e a nota) */
+function duel(stage, animate){
+  const el = $("bkt"), M = MS[0];
+  const meta = id => M.pl.find(p => p.id === id);
+  const sub = p => [p.base ? p.base : `<span class="prm">${p.params}</span>`, p.local].filter(Boolean).join(" · ");
+  const bbs = v => { const x = Math.round(v / BB * 10) / 10; return (x > 0 ? "+" : x < 0 ? "−" : "") + nf(Math.abs(x), 1); };
+  const n = M.total, deals = Math.round(n / 2);
+  if (stage === "intro"){
+    const [a, b] = M.ids.map(meta);
+    const row = p => `<div class="pr">${logo(p, "lg-32")}<div><div class="pn">${p.name}</div><div class="ps">${sub(p)}</div></div></div>`;
+    el.innerHTML = `<div class="bk-head"><span class="kicker">Heads-up no-limit hold’em · ${n} hands (${deals} duplicate deals)</span></div>
+      <div class="duel"><div class="mcard vs">${row(a)}<div class="vsx"><span>vs</span></div>${row(b)}</div></div>`;
+  } else {
+    const w = meta(M.winner), l = M.pl.find(p => p.id !== M.winner);
+    el.innerHTML = `<div class="bk-head"><span class="kicker">Heads-up no-limit hold’em · ${n} hands</span></div>
+      <div class="duel"><div class="mcard win ${w.small ? "g" : "n"}"><span class="kicker">Winner</span>
+        <div class="cn">${logo(w, "lg-32")}${w.name}</div><div class="cs">${sub(w)}</div>
+        <div class="sc"><b>${bbs(M.score[w.id])}<u>BB</u></b><div class="op">vs ${logo(l)}${l.name} <b>${bbs(M.score[l.id])}</b></div></div>
+        ${D.duel.note ? `<div class="note">${esc(D.duel.note)}</div>` : ""}</div></div>`;
+  }
+  el.hidden = false;
+  el.parentNode.classList.add("on-bkt");
+  pbarsIdle();
+  if (animate){
+    anim(el, [{opacity: 0}, {opacity: 1}], {duration: 380, easing: "ease"});
+    const c = el.querySelector(".mcard");
+    anim(c, [{opacity: 0, transform: "translateY(6px) scale(.98)"}, {opacity: 1, transform: "none"}], {duration: 520, delay: 200});
+  }
+}
+function pbarsIdle(){ for (const pos of [0, 1]) $("pb" + pos).classList.remove("now", "turn"); }
+
+/* ===== as animações: Web Animations, então o vídeo pode parar e posicionar cada uma no tempo exato ===== */
+function ctr(el){ const r = el.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; }
+function from(a, b){ return `translate(${a.x - b.x}px,${a.y - b.y}px)`; }
+function anim(el, kf, o){
+  if (!el) return;
+  o = Object.assign({fill: "backwards", easing: EASE, delay: 0}, o);
+  o.duration *= 1 / SPD; o.delay *= 1 / SPD;
+  el.animate(kf, o);
+}
+function flipIn(cd, delay, d = 340){ anim(cd.querySelector(".in"), [{transform: "rotateY(180deg)"}, {transform: "rotateY(0deg)"}], {duration: d, delay, easing: "cubic-bezier(.4,0,.2,1)"}); }
+function pop(el, delay = 0){ anim(el, [{opacity: 0, transform: "translateX(-5px) scale(.92)"}, {opacity: 1, transform: "none"}], {duration: 260, delay, easing: "cubic-bezier(.3,1.35,.5,1)"}); }
+function ghost(pos, c, to, delay){
+  const z = $("bet" + pos);
+  const g = document.createElement("span");
+  g.className = "bin ghost"; g.innerHTML = `${chips(c, PL[pos].small)}<b>${amt(c)}</b>`;
+  z.appendChild(g);
+  anim(g, [{opacity: 1, transform: "none"}, {opacity: 1, offset: .7}, {opacity: 0, transform: `${from(to, ctr(g))} scale(.85)`}], {duration: 420, delay, easing: "cubic-bezier(.5,0,.3,1)"});
+}
+
+function effects(s, prev, h){
+  const deck = ctr($("board"));
+  if (s.k === "deal"){
+    const order = [];
+    for (const j of [0, 1]) for (const pos of [h.sb, 1 - h.sb]) order.push($("seat" + pos).querySelectorAll(".cd")[j]);
+    order.forEach((cd, k) => {
+      anim(cd, [{opacity: 0, transform: `${from(deck, ctr(cd))} scale(.8)`}, {opacity: 1, transform: "none"}], {duration: 440, delay: k * 90});
+      flipIn(cd, 330 + k * 90, 320);
+    });
+    for (const pos of [0, 1]){
+      const bin = $("bet" + pos).querySelector(".bin");
+      if (bin) anim(bin, [{opacity: 0, transform: `${from(ctr($("seat" + pos).querySelector(".hole")), ctr(bin))} scale(.8)`}, {opacity: 1, transform: "none"}], {duration: 380, delay: 620});
+    }
+    const ph = prev ? H[prev.h] : null;
+    const btn = $("bet" + h.sb).querySelector(".dbtn");
+    if (ph && ph.sb !== h.sb && btn){
+      const o = ctr($("bet" + (1 - h.sb))), me = ctr($("bet" + h.sb));
+      anim(btn, [{transform: `translateY(${o.y - me.y}px)`}, {transform: "none"}], {duration: 520});
+    }
+    return;
+  }
+  if (s.k === "act"){
+    const pos = s.now, seat = $("seat" + pos);
+    pop(seat.querySelector(".pill"));
+    if (prev && s.bt[pos] !== prev.bt[pos]){
+      const bin = $("bet" + pos).querySelector(".bin");
+      if (bin) anim(bin, [{opacity: 0, transform: `${from(ctr(seat.querySelector(".hole")), ctr(bin))} scale(.85)`}, {opacity: 1, transform: "none"}], {duration: 360});
+    }
+    if (s.fd[pos]) seat.querySelectorAll(".cd").forEach(cd => anim(cd, [{opacity: 1}, {opacity: .3}], {duration: 360, easing: "ease"}));
+    return;
+  }
+  const pot = ctr($("pot"));
+  if (s.k === "street"){
+    for (const pos of [0, 1]) if (s.sw[pos] > 0) ghost(pos, s.sw[pos], pot, 0);
+    const slots = $("board").querySelectorAll(".slot");
+    for (let k = s.nb0; k < s.nb; k++){
+      const cd = slots[k].querySelector(".cd"), d = 240 + (k - s.nb0) * 110;
+      anim(cd, [{opacity: 0, transform: "translateY(-12%) scale(.94)"}, {opacity: 1, transform: "none"}], {duration: 300, delay: d});
+      flipIn(cd, d, 360);
+    }
+    anim($("pot").querySelector("b"), [{opacity: .35}, {opacity: 1}], {duration: 300, delay: 260, easing: "ease"});
+    for (const pos of [0, 1]) if (s.eq){ const b = $("seat" + pos).querySelector(".eqv b"); anim(b, [{opacity: 0}, {opacity: 1}], {duration: 300, delay: 300, easing: "ease"}); }
+    return;
+  }
+  if (s.k === "award"){
+    const w = s.win;
+    const dest = w.pos >= 0 ? ctr($("bet" + w.pos)) : pot;
+    for (const pos of [0, 1]) if (s.sw[pos] > 0) ghost(pos, s.sw[pos], dest, 0);
+    for (const pos of [0, 1]){
+      const won = $("bet" + pos).querySelector(".won");
+      if (won) anim(won, [{opacity: 0, transform: `${from(pot, ctr(won))} scale(.9)`}, {opacity: 1, offset: .2}, {opacity: 1, transform: "none"}], {duration: 640, delay: 220});
+      pop($("seat" + pos).querySelector(".pill"), 80);
+    }
+    document.querySelectorAll(".cd.best .lift").forEach(el => anim(el, [{transform: "none"}, {transform: "translateY(-7%)"}], {duration: 360, delay: 120}));
+    document.querySelectorAll(".cd.dim").forEach(el => anim(el, [{opacity: 1}, {opacity: .38}], {duration: 360, delay: 120, easing: "ease"}));
+  }
+}
+
+/* ===== play ===== */
+const DUR = {deal: 1300, act: 950, street: 1150, award: 2300, bkt: 2800};
+const RM = !VIDEO && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PLAY = `<svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg><span class="lbl">Play</span>`;
+const PAUSE = `<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="lbl">Pause</span>`;
+function go(i){
+  i = Math.max(0, Math.min(S.length - 1, i));
+  const step = i === cur + 1 || (i > cur && isStart(S[i]));
+  for (const a of document.getAnimations()) a.finish();
+  cur = i; render(step && !RM);
+}
+function stop(){ if (timer){ clearTimeout(timer); timer = null; } $("play").innerHTML = PLAY; $("play").setAttribute("aria-label", "Play"); }
+function tick(){ if (cur >= S.length - 1) return stop(); go(cur + 1); timer = setTimeout(tick, DUR[S[cur].k]); }
+const isStart = s => s.k === "deal" || s.k === "bkt";
+function handStart(i){ while (i > 0 && !isStart(S[i])) i--; return i; }
+function nextHand(){ for (let i = cur + 1; i < S.length; i++) if (isStart(S[i])) return go(i); go(S.length - 1); }
+function prevHand(){ const a = handStart(cur); go(a < cur ? a : handStart(Math.max(0, a - 1))); }
+
+$("prev").onclick = () => { stop(); go(cur - 1); };
+$("next").onclick = () => { stop(); go(cur + 1); };
+$("nexth").onclick = () => { stop(); nextHand(); };
+$("slider").oninput = e => { stop(); go(+e.target.value); };
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (cur >= S.length - 1) go(0);
+  $("play").innerHTML = PAUSE; $("play").setAttribute("aria-label", "Pause");
+  timer = setTimeout(tick, 400);
+};
+document.addEventListener("keydown", e => {
+  if (VIDEO || e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowLeft"){ stop(); go(cur - 1); }
+  else if (e.key === "ArrowRight"){ stop(); go(cur + 1); }
+  else if (e.key === "ArrowDown" || e.key === "PageDown"){ e.preventDefault(); stop(); nextHand(); }
+  else if (e.key === "ArrowUp" || e.key === "PageUp"){ e.preventDefault(); stop(); prevHand(); }
+  else if (e.key === "Home"){ e.preventDefault(); stop(); go(0); }
+  else if (e.key === "End"){ e.preventDefault(); stop(); go(S.length - 1); }
+  else if (e.key === " " && !e.target.closest("button")){ e.preventDefault(); $("play").click(); }
+});
+
+/* vídeo: video.py chama __step(i) e depois __seek(ms) para cada quadro; as animações ficam paradas e
+   são posicionadas no tempo exato, então o MP4 sai igual em qualquer máquina */
+window.__steps = S.length;
+// o ritmo do vídeo: check, call e fold passam mais rápido que aposta e aumento; o showdown segura um pouco
+window.__kinds = S.map(s => {
+  if (s.k === "award") return s.win && s.win.best.length ? "award" : "fold";
+  if (s.k === "bkt") return s.b === "intro" || s.b === "end" ? s.b : s.b >= 3 ? "champ" : "bkt";
+  if (s.k === "act"){ const p = s.pl[s.now]; return p && p.c !== "x" && /^(Check|Call|Fold)/.test(p.t) ? "quiet" : "act"; }
+  return s.k;
+});
+window.__animEnd = () => Math.max(0, ...document.getAnimations().map(a => a.effect ? a.effect.getComputedTiming().endTime : 0));
+window.__step = i => { for (const a of document.getAnimations()) a.finish(); cur = i; render(true); window.__seek(0); };
+window.__seek = ms => { for (const a of document.getAnimations()){ a.pause(); a.currentTime = ms; } };
+
+stop(); render(false);
+</script>
+</body>
+</html>

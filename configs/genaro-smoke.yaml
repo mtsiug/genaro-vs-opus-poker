@@ -1,0 +1,77 @@
+# Teste pequeno e pago: o Genaro contra cada jogador, 2 mãos duplicadas (4 mãos) por dupla, teto US$ 3.
+# Gerado a partir de configs/genaro-roster.yaml.
+name: genaro-smoke
+variant: nl
+deals: 2
+deal_seed: 70000
+budget_usd: 3.0
+match_concurrency: 8
+agents:
+- id: genaro
+  kind: pokersi_local
+  tier: small
+  model: genaro-poker-1.7b-v3-Q4_K_M
+  base_url: http://127.0.0.1:8790
+- id: opus55
+  kind: anthropic
+  tier: frontier
+  model: claude-opus-5-5
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.4
+  concurrency: 6
+- id: sonnet55
+  kind: anthropic
+  tier: frontier
+  model: claude-sonnet-5-5
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.2
+  concurrency: 6
+- id: astra62
+  kind: openai
+  tier: frontier
+  model: gpt-6.2-astra
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.7
+  concurrency: 6
+- id: haiku55
+  kind: anthropic
+  tier: cheap
+  model: claude-haiku-5-5
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.01
+  concurrency: 6
+- id: luna
+  kind: openai
+  tier: cheap
+  model: gpt-6-luna
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.01
+  concurrency: 6
+- id: equity_tag
+  kind: equity_tag
+  tier: bot
+schedule:
+  mode: pairs
+  pairs:
+  - - genaro
+    - opus55
+  - - genaro
+    - sonnet55
+  - - genaro
+    - astra62
+  - - genaro
+    - haiku55
+  - - genaro
+    - luna
+  - - genaro
+    - equity_tag

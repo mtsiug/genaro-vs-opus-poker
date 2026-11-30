@@ -1,0 +1,27 @@
+# Mata-mata, semifinal 1: Genaro x Opus 5.5, 4 mãos duplicadas (8 mãos).
+name: bracket-semi1
+variant: nl
+deals: 4
+deal_seed: 90000
+budget_usd: 1.5
+match_concurrency: 1
+agents:
+- id: genaro
+  kind: pokersi_local
+  tier: small
+  model: genaro-poker-1.7b-v3-Q4_K_M
+  base_url: http://127.0.0.1:8790
+- id: opus55
+  kind: anthropic
+  tier: frontier
+  model: claude-opus-5-5
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.4
+  concurrency: 6
+schedule:
+  mode: pairs
+  pairs:
+  - - genaro
+    - opus55

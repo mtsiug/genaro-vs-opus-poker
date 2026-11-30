@@ -1,0 +1,118 @@
+{
+  "config_sha256": "23868bd18ea9986313c283fac8496a75ad0d9ba6d686f39b098c5e8d0b8e8bcd",
+  "design_sha256": "307544c89c05b51000d27f2274bb4cf357aafe8d52257f790c56a378ea36a274",
+  "config": {
+    "name": "bracket-final",
+    "variant": "nl",
+    "deals": 4,
+    "deal_seed": 90200,
+    "budget_usd": 2.5,
+    "hud": true,
+    "ask_equity": true,
+    "match_concurrency": 1,
+    "agents": [
+      {
+        "id": "opus55",
+        "kind": "anthropic",
+        "tier": "frontier",
+        "model": "claude-opus-5-5",
+        "provider": null,
+        "reasoning": null,
+        "max_tokens": 16000,
+        "structured": "json_schema",
+        "temperature": null,
+        "concurrency": 6,
+        "min_interval_s": 0.0,
+        "timeout_s": 300.0,
+        "retries": 2,
+        "max_cost_per_call": 0.4,
+        "base_url": null,
+        "params": {},
+        "effort": "high",
+        "hint": true
+      },
+      {
+        "id": "astra62",
+        "kind": "openai",
+        "tier": "frontier",
+        "model": "gpt-6.2-astra",
+        "provider": null,
+        "reasoning": null,
+        "max_tokens": 16000,
+        "structured": "json_schema",
+        "temperature": null,
+        "concurrency": 6,
+        "min_interval_s": 0.0,
+        "timeout_s": 300.0,
+        "retries": 2,
+        "max_cost_per_call": 0.7,
+        "base_url": null,
+        "params": {},
+        "effort": "high",
+        "hint": true
+      }
+    ],
+    "schedule": {
+      "mode": "pairs",
+      "pairs": [
+        [
+          "opus55",
+          "astra62"
+        ]
+      ],
+      "focus": []
+    }
+  },
+  "agents": {
+    "opus55": {
+      "name": "opus55",
+      "kind": "chat",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "reasoning": {
+        "effort": "high"
+      },
+      "structured": "json_schema",
+      "extra": {
+        "provider": "anthropic",
+        "prices_per_mtok": [
+          4.0,
+          0.2,
+          20.0
+        ]
+      },
+      "hint": true
+    },
+    "astra62": {
+      "name": "astra62",
+      "kind": "chat",
+      "model": "gpt-6.2-astra",
+      "max_tokens": 16000,
+      "reasoning": {
+        "effort": "high"
+      },
+      "structured": "json_schema",
+      "extra": {
+        "provider": "openai",
+        "prices_per_mtok": [
+          8.0,
+          0.4,
+          40.0
+        ]
+      },
+      "hint": true
+    }
+  },
+  "started": 1796014946.748851,
+  "python": "3.13.17",
+  "pokerkit": "0.7.6",
+  "holdembench": "0.1.0",
+  "finished": 1796015198.8267899,
+  "summary": {
+    "hands": 8,
+    "planned": 8,
+    "stopped": null,
+    "spent_usd": 0.517096,
+    "unknown_cost_calls": 0
+  }
+}

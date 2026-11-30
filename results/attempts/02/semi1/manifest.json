@@ -1,0 +1,116 @@
+{
+  "config_sha256": "69568a4f48d077ef630578583dfde32163e985959714fd51aef41e5c4f3899f0",
+  "design_sha256": "40d3aeb7e10d0ac7572e8a839cbae187d7f37b3b3b77c2d5d6db60b7812bcb3c",
+  "config": {
+    "name": "attempt02-semi1",
+    "variant": "nl",
+    "deals": 4,
+    "deal_seed": 102000,
+    "budget_usd": 1.0,
+    "hud": true,
+    "ask_equity": true,
+    "match_concurrency": 1,
+    "agents": [
+      {
+        "id": "genaro",
+        "kind": "pokersi_local",
+        "tier": "small",
+        "model": "genaro-poker-1.7b-v3-Q4_K_M",
+        "provider": null,
+        "reasoning": null,
+        "max_tokens": 8192,
+        "structured": "json_schema",
+        "temperature": null,
+        "concurrency": 8,
+        "min_interval_s": 0.0,
+        "timeout_s": 300.0,
+        "retries": 2,
+        "max_cost_per_call": 0.02,
+        "base_url": "http://127.0.0.1:8790",
+        "params": {},
+        "effort": "high",
+        "hint": false
+      },
+      {
+        "id": "opus55",
+        "kind": "anthropic",
+        "tier": "frontier",
+        "model": "claude-opus-5-5",
+        "provider": null,
+        "reasoning": null,
+        "max_tokens": 16000,
+        "structured": "json_schema",
+        "temperature": null,
+        "concurrency": 6,
+        "min_interval_s": 0.0,
+        "timeout_s": 300.0,
+        "retries": 2,
+        "max_cost_per_call": 0.4,
+        "base_url": null,
+        "params": {},
+        "effort": "high",
+        "hint": true
+      }
+    ],
+    "schedule": {
+      "mode": "pairs",
+      "pairs": [
+        [
+          "genaro",
+          "opus55"
+        ]
+      ],
+      "focus": []
+    }
+  },
+  "agents": {
+    "genaro": {
+      "name": "genaro",
+      "kind": "pokersi_local",
+      "model": "genaro-poker-1.7b-v3-Q4_K_M",
+      "base_url": "http://127.0.0.1:8790",
+      "prompt": "PokerSI (bradflaugher/PokerSI@5654b7b llm/PokerPrompt.kt), big blind 10",
+      "persona": {
+        "name": "Captain Barnacle",
+        "style": "tight, aggressive, bluffs sometimes",
+        "temperature": 0.7875
+      },
+      "sampling": {
+        "top_k": 40,
+        "top_p": 0.95,
+        "max_tokens": 96
+      }
+    },
+    "opus55": {
+      "name": "opus55",
+      "kind": "chat",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "reasoning": {
+        "effort": "high"
+      },
+      "structured": "json_schema",
+      "extra": {
+        "provider": "anthropic",
+        "prices_per_mtok": [
+          4.0,
+          0.2,
+          20.0
+        ]
+      },
+      "hint": true
+    }
+  },
+  "started": 1796015789.3156538,
+  "python": "3.13.17",
+  "pokerkit": "0.7.6",
+  "holdembench": "0.1.0",
+  "finished": 1796015829.7942889,
+  "summary": {
+    "hands": 8,
+    "planned": 8,
+    "stopped": null,
+    "spent_usd": 0.072624,
+    "unknown_cost_calls": 0
+  }
+}

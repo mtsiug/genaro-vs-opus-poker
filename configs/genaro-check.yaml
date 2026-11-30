@@ -1,0 +1,9 @@
+# Teste grátis: o Genaro (llama-server local) contra o bot de equity, 3 mãos duplicadas (6 mãos).
+name: genaro-check
+variant: nl
+deals: 3
+deal_seed: 60000
+budget_usd: 0
+agents:
+  - {id: genaro, kind: pokersi_local, tier: small, model: genaro-poker-1.7b-v3-Q4_K_M, base_url: "http://127.0.0.1:8790"}
+  - {id: equity_tag, kind: equity_tag, tier: bot}

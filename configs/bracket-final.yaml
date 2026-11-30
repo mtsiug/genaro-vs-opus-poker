@@ -1,0 +1,31 @@
+# Mata-mata, final: Opus 5.5 x Astra 6.2 (vencedores das semis), 4 mãos duplicadas (8 mãos).
+name: bracket-final
+variant: nl
+deals: 4
+deal_seed: 90200
+budget_usd: 2.5
+match_concurrency: 1
+agents:
+- id: opus55
+  kind: anthropic
+  tier: frontier
+  model: claude-opus-5-5
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.4
+  concurrency: 6
+- id: astra62
+  kind: openai
+  tier: frontier
+  model: gpt-6.2-astra
+  effort: high
+  hint: true
+  max_tokens: 16000
+  max_cost_per_call: 0.7
+  concurrency: 6
+schedule:
+  mode: pairs
+  pairs:
+  - - opus55
+    - astra62

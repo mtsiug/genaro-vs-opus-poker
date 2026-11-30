@@ -1,0 +1,53 @@
+{
+  "about": "Which official symbol file each theme uses for the three model makers, and its zoom; copied from the Nest site's benchmark brand table. Logos are trademarks of their owners and are used only to identify each model.",
+  "perDomain": {
+    "anthropic.com": {
+      "local": {
+        "light": "anthropic.com-symbol-dark.svg",
+        "dark": "anthropic.com-symbol-light.svg",
+        "kind": "symbol",
+        "fit": "mark",
+        "size": [
+          92.2,
+          65.0
+        ],
+        "mg": "A",
+        "retrieved": "2026-10-31"
+      }
+    },
+    "openai.com": {
+      "local": {
+        "light": "openai.com-symbol-dark.svg",
+        "dark": "openai.com-symbol-light.svg",
+        "kind": "symbol",
+        "fit": "mark",
+        "size": [
+          721.0,
+          721.0
+        ],
+        "mg": "O",
+        "zoom": 1.35,
+        "retrieved": "2026-10-31"
+      }
+    },
+    "qwen.ai": {
+      "local": {
+        "light": "qwen.ai-symbol-dark.png",
+        "dark": "qwen.ai-symbol-brand.svg",
+        "darkNote": "07 Nov 2026 (r3 logo audit, Gui: 'os outros se necess\u00e1rio pegar outra cor dos logos'): on the dark chip the Brandfetch PNG's deep purple sides read at about 1.7:1, so the dark theme shows the same mark in Qwen's brighter brand purple #665CEE with white faces: brand/logos/qwen.ai-symbol-brand.svg, the Qwen SVG Gui supplied for his decks (assets/deck/qwen.svg, Sep 2026; only width/height set to its viewBox). Not a Brandfetch file: tools/refresh_logos.py leaves it alone (notBrandfetch).",
+        "notBrandfetch": [
+          "qwen.ai-symbol-brand.svg"
+        ],
+        "kind": "symbol",
+        "fit": "mark",
+        "size": [
+          256,
+          256
+        ],
+        "mg": "Q",
+        "zoom": 1.25,
+        "retrieved": "2026-10-31"
+      }
+    }
+  }
+}

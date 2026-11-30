@@ -1,0 +1,2 @@
+Vendored from https://github.com/ChrystianSchutz/poker-holdembench at commit 8dec985 (MIT, see LICENSE).
+Changes for this experiment are listed in README.md.

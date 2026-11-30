@@ -1,0 +1,16 @@
+# segredos: nunca no git
+.env
+.env.*
+!.env.example
+# ambiente e caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# logos das empresas: arquivos de terceiros (Brandfetch), não redistribuídos aqui; ver README
+replay/assets/logos/
+# saídas geradas (o HTML embute os logos); o vídeo publicado fica em results/
+results/*.html
+replay/out/
+replay/shots/
+results-*.log
