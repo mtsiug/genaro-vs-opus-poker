@@ -19,6 +19,21 @@ cost. Eight hands is far too few to rank two players: this is a demonstration, n
 
 Video: [`results/genaro-vs-opus.mp4`](results/genaro-vs-opus.mp4).
 
+## The knockout (attempt 1)
+
+Before the 1v1, the same four-way setup ran as a knockout, 8 hands per match. Genaro lost its semifinal to Opus 5.5
+and GPT-6.2 Astra won the tournament:
+
+| Match | Result (BB, all-ins at equity) |
+|---|---|
+| Semifinal 1 | Claude Opus 5.5 beat Genaro Poker 1.7B, +87.9 |
+| Semifinal 2 | GPT-6.2 Astra beat Claude Sonnet 5.5, +17.3 |
+| Final | GPT-6.2 Astra beat Claude Opus 5.5, +6.1 |
+
+Video of all 24 hands: [`results/knockout.mp4`](results/knockout.mp4). Hands and API calls:
+[`results/attempts/01/`](results/attempts/01/). GPT-6.2 Astra ran through the OpenAI Responses API with reasoning
+effort `high`; Sonnet 5.5 like Opus 5.5.
+
 ## How it was run
 
 - **Engine**: [HoldemBench](https://github.com/ChrystianSchutz/poker-holdembench) by Chrystian Schutz (MIT),
